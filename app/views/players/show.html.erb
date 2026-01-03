@@ -1,0 +1,11 @@
+<%= turbo_frame_tag "players" do %>
+  <p style="color: green"><%= notice %></p>
+
+  <%= render @player %>
+
+  <div>
+    <%= link_to "Edit this player", edit_team_player_path(@team, @player), data: { turbo_frame: "players" } %> |
+    <%= link_to "Back to players", team_players_path(@team), data: { turbo_frame: "players" } %>
+  </div>
+<% end %>
+

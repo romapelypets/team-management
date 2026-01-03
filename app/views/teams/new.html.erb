@@ -1,0 +1,13 @@
+<% content_for :title, "New team" %>
+
+<%= turbo_frame_tag "teams" do %>
+  <h1>New team</h1>
+
+  <%= render "form", team: @team %>
+
+  <br>
+
+  <div>
+    <%= link_to "Back to teams", teams_path, data: { turbo_frame: "teams" } %>
+  </div>
+<% end %>

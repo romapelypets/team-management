@@ -1,0 +1,12 @@
+<% content_for :title, "Players" %>
+
+<%= turbo_frame_tag "players" do %>
+  <h2>Players for <%= @team.name %></h2>
+
+  <%= render "list", team: @team, players: @players %>
+
+  <p>
+    <%= link_to "Back to team", team_path(@team), data: { turbo_frame: "teams" } %>
+  </p>
+<% end %>
+

@@ -1,0 +1,18 @@
+<%= turbo_frame_tag "teams" do %>
+  <p style="color: green"><%= notice %></p>
+
+  <%= render @team %>
+
+  <hr>
+
+  <%= turbo_frame_tag "players", src: team_players_path(@team), loading: "lazy" do %>
+    <p>Loading players…</p>
+  <% end %>
+
+  <div>
+    <%= link_to "Edit this team", edit_team_path(@team), data: { turbo_frame: "teams" } %> |
+    <%= link_to "Back to teams", teams_path, data: { turbo_frame: "teams" } %>
+
+    <%= button_to "Destroy this team", @team, method: :delete, form: { data: { turbo_confirm: "Are you sure?" } } %>
+  </div>
+<% end %>

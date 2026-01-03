@@ -1,0 +1,13 @@
+<div id="players">
+  <% players.each do |player| %>
+    <%= render player %>
+    <p>
+      <%= link_to "Show", team_player_path(team, player), data: { turbo_frame: "players" } %> |
+      <%= link_to "Edit", edit_team_player_path(team, player), data: { turbo_frame: "players" } %> |
+      <%= button_to "Destroy", team_player_path(team, player), method: :delete, form: { data: { turbo_confirm: "Are you sure?" } } %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New player", new_team_player_path(team), data: { turbo_frame: "players" } %>
+

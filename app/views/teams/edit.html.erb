@@ -1,0 +1,14 @@
+<% content_for :title, "Editing team" %>
+
+<%= turbo_frame_tag "teams" do %>
+  <h1>Editing team</h1>
+
+  <%= render "form", team: @team %>
+
+  <br>
+
+  <div>
+    <%= link_to "Show this team", @team, data: { turbo_frame: "teams" } %> |
+    <%= link_to "Back to teams", teams_path, data: { turbo_frame: "teams" } %>
+  </div>
+<% end %>
