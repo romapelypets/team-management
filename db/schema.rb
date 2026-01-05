@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_03_180519) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_05_135355) do
   create_table "players", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
@@ -18,6 +18,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_03_180519) do
     t.integer "team_id", null: false
     t.datetime "updated_at", null: false
     t.index ["team_id"], name: "index_players_on_team_id"
+  end
+
+  create_table "scores", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.date "match_date"
+    t.integer "points"
+    t.integer "team_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["team_id"], name: "index_scores_on_team_id"
   end
 
   create_table "teams", force: :cascade do |t|
@@ -29,4 +38,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_03_180519) do
   end
 
   add_foreign_key "players", "teams"
+  add_foreign_key "scores", "teams"
 end

@@ -1,0 +1,12 @@
+<% content_for :title, "Score" %>
+
+<%= turbo_frame_tag "teams" do %>
+  <p style="color: green"><%= notice %></p>
+
+  <%= render @score %>
+
+  <p>
+    <%= link_to "Back to team", team_path(@team), data: { turbo_frame: "teams" } %>
+  </p>
+<% end %>
+

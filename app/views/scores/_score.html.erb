@@ -1,0 +1,17 @@
+<div id="<%= dom_id score %>">
+  <div>
+    <strong>Match date:</strong>
+    <%= score.match_date %>
+  </div>
+
+  <div>
+    <strong>Points:</strong>
+    <%= score.points %>
+  </div>
+
+  <p>
+    <%= link_to "Edit", edit_team_score_path(score.team, score), data: { turbo_frame: "teams" } %> |
+    <%= button_to "Delete", team_score_path(score.team, score), method: :delete, form: { data: { turbo_confirm: "Are you sure?" } } %>
+  </p>
+</div>
+

@@ -1,5 +1,5 @@
 class TeamsController < ApplicationController
-  before_action :set_team, only: %i[ show edit update destroy ]
+  before_action :set_team, only: %i[ show edit update destroy start_score_simulator stop_score_simulator ]
 
   # GET /teams or /teams.json
   def index
@@ -8,6 +8,17 @@ class TeamsController < ApplicationController
 
   # GET /teams/1 or /teams/1.json
   def show
+  end
+
+  def start_score_simulator
+    Rails.cache.write("#{ScoreSimulatorJob::KEY_PREFIX}#{@team.id}", true, expires_in: 1.hour)
+    ScoreSimulatorJob.perform_later(@team.id)
+    redirect_to team_path(@team), notice: "Score simulator started (adds a new score every 15s).", status: :see_other
+  end
+
+  def stop_score_simulator
+    Rails.cache.delete("#{ScoreSimulatorJob::KEY_PREFIX}#{@team.id}")
+    redirect_to team_path(@team), notice: "Score simulator stopped.", status: :see_other
   end
 
   # GET /teams/new

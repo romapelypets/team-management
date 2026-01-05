@@ -3,6 +3,12 @@ Rails.application.routes.draw do
 
   resources :teams do
     resources :players
+    resources :scores
+
+    member do
+      post :start_score_simulator
+      delete :stop_score_simulator
+    end
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

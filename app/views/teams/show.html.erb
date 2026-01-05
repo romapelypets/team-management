@@ -1,7 +1,28 @@
 <%= turbo_frame_tag "teams" do %>
+  <%= turbo_stream_from @team %>
   <p style="color: green"><%= notice %></p>
 
   <%= render @team %>
+
+  <hr>
+
+  <h2>Scores</h2>
+  <div id="scores">
+    <%= render @team.scores.order(match_date: :desc, created_at: :desc) %>
+  </div>
+
+  <p>
+    <%= link_to "Add score", new_team_score_path(@team), data: { turbo_frame: "teams" } %>
+  </p>
+
+  <% simulator_on = Rails.cache.read("#{ScoreSimulatorJob::KEY_PREFIX}#{@team.id}") %>
+  <p>
+    <% if simulator_on %>
+      <%= button_to "Stop score simulator", stop_score_simulator_team_path(@team), method: :delete %>
+    <% else %>
+      <%= button_to "Start score simulator (every 15s)", start_score_simulator_team_path(@team) %>
+    <% end %>
+  </p>
 
   <hr>
 
